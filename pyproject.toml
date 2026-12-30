@@ -1,0 +1,76 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "relict"
+version = "0.1.0"
+description = "Telegram Business bot that keeps deleted, edited and view-once messages"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Vestige Bot contributors" }]
+keywords = ["telegram", "bot", "aiogram", "telegram-business", "business-connection"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: AsyncIO",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Communications :: Chat",
+]
+dependencies = [
+    "aiogram>=3.22,<4",
+    "aiohttp-socks>=0.8",
+    "aiosqlite>=0.20",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.6",
+    "mypy>=1.11",
+]
+
+[project.scripts]
+relict = "relict.__main__:run"
+
+[project.urls]
+Upstream = "https://github.com/manch1915/vestige-bot"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/relict"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC", "RUF", "BLE"]
+ignore = [
+    "B008",
+    # Cyrillic user-facing strings are intentional.
+    "RUF001",
+    "RUF002",
+    "RUF003",
+    # Small local filesystem calls are wrapped in asyncio.to_thread where they matter.
+    "ASYNC240",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.mypy]
+python_version = "3.10"
+packages = ["relict"]
+mypy_path = "src"
+ignore_missing_imports = true
